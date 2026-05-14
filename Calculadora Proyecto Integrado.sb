@@ -1,0 +1,219 @@
+TextWindow.ForegroundColor ="Blue"
+TextWindow.WriteLine ("Mario Garcia, Oscar de Leon, Luis Passarelli, Johan Cruz")
+TextWindow.WriteLine ("4to Baco")
+TextWindow.WriteLine ("A")
+TextWindow.ForegroundColor ="Cyan"
+
+'TAMAÑO DE LA VENTANA
+GraphicsWindow.Width = 320
+GraphicsWindow.Height = 520
+GraphicsWindow.CanResize = "False"
+GraphicsWindow.Title = "Calculadora"
+
+'FONDO
+GraphicsWindow.BackgroundColor = "White"
+
+'TITULO
+GraphicsWindow.FontSize = 20
+GraphicsWindow.DrawText(40,20,"Científica")
+
+'PANTALLA
+pantalla = Controls.AddTextBox(20,70)
+Controls.SetSize(pantalla,280,45)
+
+'MEDIDAS
+ancho = 50
+alto = 35
+espacio = 5
+
+x = 20
+y = 180
+
+'VARIABLES
+numero1 = ""
+numero2 = ""
+operador = ""
+
+'FILA 1 
+b1 = Controls.AddButton("2nd",x,y)
+b2 = Controls.AddButton("π",x+55,y)
+b3 = Controls.AddButton("e",x+110,y)
+b4 = Controls.AddButton("C",x+165,y)
+b5 = Controls.AddButton("⌫",x+220,y)
+
+' FILA 2 
+y = y + 40
+
+b6 = Controls.AddButton("x²",x,y)
+b7 = Controls.AddButton("1/x",x+55,y)
+b8 = Controls.AddButton("|x|",x+110,y)
+b9 = Controls.AddButton("exp",x+165,y)
+b10 = Controls.AddButton("mod",x+220,y)
+
+'FILA 3
+y = y + 40
+
+b11 = Controls.AddButton("√",x,y)
+b12 = Controls.AddButton("(",x+55,y)
+b13 = Controls.AddButton(")",x+110,y)
+b14 = Controls.AddButton("n!",x+165,y)
+b15 = Controls.AddButton("÷",x+220,y)
+
+' FILA 4 
+y = y + 40
+
+b16 = Controls.AddButton("xʸ",x,y)
+b17 = Controls.AddButton("7",x+55,y)
+b18 = Controls.AddButton("8",x+110,y)
+b19 = Controls.AddButton("9",x+165,y)
+b20 = Controls.AddButton("×",x+220,y)
+
+' FILA 5 
+y = y + 40
+
+b21 = Controls.AddButton("10ˣ",x,y)
+b22 = Controls.AddButton("4",x+55,y)
+b23 = Controls.AddButton("5",x+110,y)
+b24 = Controls.AddButton("6",x+165,y)
+b25 = Controls.AddButton("-",x+220,y)
+
+'FILA 6
+y = y + 40
+
+b26 = Controls.AddButton("log",x,y)
+b27 = Controls.AddButton("1",x+55,y)
+b28 = Controls.AddButton("2",x+110,y)
+b29 = Controls.AddButton("3",x+165,y)
+b30 = Controls.AddButton("+",x+220,y)
+
+' FILA 7
+y = y + 40
+
+b31 = Controls.AddButton("ln",x,y)
+b32 = Controls.AddButton("+/-",x+55,y)
+b33 = Controls.AddButton("0",x+110,y)
+b34 = Controls.AddButton(".",x+165,y)
+b35 = Controls.AddButton("=",x+220,y)
+
+'TAMAÑO BOTONES
+Controls.SetSize(b1,50,35)
+Controls.SetSize(b2,50,35)
+Controls.SetSize(b3,50,35)
+Controls.SetSize(b4,50,35)
+Controls.SetSize(b5,50,35)
+
+Controls.SetSize(b6,50,35)
+Controls.SetSize(b7,50,35)
+Controls.SetSize(b8,50,35)
+Controls.SetSize(b9,50,35)
+Controls.SetSize(b10,50,35)
+
+Controls.SetSize(b11,50,35)
+Controls.SetSize(b12,50,35)
+Controls.SetSize(b13,50,35)
+Controls.SetSize(b14,50,35)
+Controls.SetSize(b15,50,35)
+
+Controls.SetSize(b16,50,35)
+Controls.SetSize(b17,50,35)
+Controls.SetSize(b18,50,35)
+Controls.SetSize(b19,50,35)
+Controls.SetSize(b20,50,35)
+
+Controls.SetSize(b21,50,35)
+Controls.SetSize(b22,50,35)
+Controls.SetSize(b23,50,35)
+Controls.SetSize(b24,50,35)
+Controls.SetSize(b25,50,35)
+
+Controls.SetSize(b26,50,35)
+Controls.SetSize(b27,50,35)
+Controls.SetSize(b28,50,35)
+Controls.SetSize(b29,50,35)
+Controls.SetSize(b30,50,35)
+
+Controls.SetSize(b31,50,35)
+Controls.SetSize(b32,50,35)
+Controls.SetSize(b33,50,35)
+Controls.SetSize(b34,50,35)
+Controls.SetSize(b35,50,35)
+
+'EVENTO
+Controls.ButtonClicked = boton
+
+Sub boton
+
+  texto = Controls.GetButtonCaption(Controls.LastClickedButton)
+
+  actual = Controls.GetTextBoxText(pantalla)
+
+  'NUMEROS
+  If texto = "0" Or texto = "1" Or texto = "2" Or texto = "3" Or texto = "4" Or texto = "5" Or texto = "6" Or texto = "7" Or texto = "8" Or texto = "9" Then
+    Controls.SetTextBoxText(pantalla, actual + texto)
+  EndIf
+
+  'PUNTO
+  If texto = "." Then
+    Controls.SetTextBoxText(pantalla, actual + ".")
+  EndIf
+
+  'LIMPIAR
+  If texto = "C" Then
+    Controls.SetTextBoxText(pantalla,"")
+  EndIf
+
+  'PI
+  If texto = "π" Then
+    Controls.SetTextBoxText(pantalla,"3.1416")
+  EndIf
+
+  'E
+  If texto = "e" Then
+    Controls.SetTextBoxText(pantalla,"2.7182")
+  EndIf
+
+  'RAIZ
+  If texto = "√" Then
+    resultado = Math.SquareRoot(actual)
+    Controls.SetTextBoxText(pantalla,resultado)
+  EndIf
+
+  'CUADRADO
+  If texto = "x²" Then
+    resultado = actual * actual
+    Controls.SetTextBoxText(pantalla,resultado)
+  EndIf
+
+  'OPERADORES
+  If texto = "+" Or texto = "-" Or texto = "×" Or texto = "÷" Then
+    numero1 = actual
+    operador = texto
+    Controls.SetTextBoxText(pantalla,"")
+  EndIf
+
+  'IGUAL
+  If texto = "=" Then
+
+    numero2 = Controls.GetTextBoxText(pantalla)
+
+    If operador = "+" Then
+      resultado = numero1 + numero2
+    EndIf
+
+    If operador = "-" Then
+      resultado = numero1 - numero2
+    EndIf
+
+    If operador = "×" Then
+      resultado = numero1 * numero2
+    EndIf
+
+    If operador = "÷" Then
+      resultado = numero1 / numero2
+    EndIf
+
+    Controls.SetTextBoxText(pantalla,resultado)
+
+  EndIf
+
+EndSub
